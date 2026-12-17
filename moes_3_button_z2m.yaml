@@ -1,0 +1,110 @@
+blueprint:
+  name: Moes 3-button scene switch (Zigbee2MQTT)
+  description: >
+    Run actions for single, double and hold presses of each of the 3 buttons
+    on a Moes Tuya Zigbee scene switch paired with Zigbee2MQTT.
+    Requires Home Assistant 2024.10 or newer and the MQTT integration.
+  domain: automation
+  input:
+    topic:
+      name: Action MQTT topic
+      description: >
+        Usually zigbee2mqtt/<friendly name>/action. Check it in the Z2M
+        frontend (Exposes tab) or with MQTT Explorer.
+      selector:
+        text: {}
+
+    button_1:
+      name: Button 1
+      collapsed: true
+      input:
+        b1_single:
+          name: Button 1 single press
+          default: []
+          selector:
+            action: {}
+        b1_double:
+          name: Button 1 double press
+          default: []
+          selector:
+            action: {}
+        b1_hold:
+          name: Button 1 long press
+          default: []
+          selector:
+            action: {}
+    button_2:
+      name: Button 2
+      collapsed: true
+      input:
+        b2_single:
+          name: Button 2 single press
+          default: []
+          selector:
+            action: {}
+        b2_double:
+          name: Button 2 double press
+          default: []
+          selector:
+            action: {}
+        b2_hold:
+          name: Button 2 long press
+          default: []
+          selector:
+            action: {}
+    button_3:
+      name: Button 3
+      collapsed: true
+      input:
+        b3_single:
+          name: Button 3 single press
+          default: []
+          selector:
+            action: {}
+        b3_double:
+          name: Button 3 double press
+          default: []
+          selector:
+            action: {}
+        b3_hold:
+          name: Button 3 long press
+          default: []
+          selector:
+            action: {}
+
+mode: queued
+max_exceeded: silent
+
+triggers:
+  - trigger: mqtt
+    topic: !input topic
+
+actions:
+  - choose:
+      - conditions:
+          - "{{ trigger.payload == '1_single' }}"
+        sequence: !input b1_single
+      - conditions:
+          - "{{ trigger.payload == '1_double' }}"
+        sequence: !input b1_double
+      - conditions:
+          - "{{ trigger.payload == '1_hold' }}"
+        sequence: !input b1_hold
+      - conditions:
+          - "{{ trigger.payload == '2_single' }}"
+        sequence: !input b2_single
+      - conditions:
+          - "{{ trigger.payload == '2_double' }}"
+        sequence: !input b2_double
+      - conditions:
+          - "{{ trigger.payload == '2_hold' }}"
+        sequence: !input b2_hold
+      - conditions:
+          - "{{ trigger.payload == '3_single' }}"
+        sequence: !input b3_single
+      - conditions:
+          - "{{ trigger.payload == '3_double' }}"
+        sequence: !input b3_double
+      - conditions:
+          - "{{ trigger.payload == '3_hold' }}"
+        sequence: !input b3_hold
